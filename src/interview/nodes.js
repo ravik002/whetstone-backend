@@ -1,10 +1,10 @@
 const { interrupt } = require("@langchain/langgraph");
-const { llm, createLlm } = require("../config/llm");
+const { llm, createLLM } = require("../config/llm");
 const { EvaluationSchema } = require("./state");
 const prompts = require("./prompts");
 
 // ---------- models ----------
-const creativeLlm = createLlm(0.8); // varied questions
+const creativeLlm = createLLM(0.8); // varied questions
 const evaluator = llm.withStructuredOutput(EvaluationSchema); // temperature 0, reply validated by zod
 
 // ---------- helpers (private) ----------
@@ -58,7 +58,7 @@ async function askQuestion(state) {
       ])
     )
   );
-  return { question, mainCount: state.mainCount + 1, isFollowUp: false };
+  return { question, mainQuestionCount: state.mainQuestionCount + 1, isFollowUp: false };
 }
 
 // Keep this node tiny. On resume LangGraph re-runs it from the first line,
